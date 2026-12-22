@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Guitar Hero Game</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="game-shell">
+
+        <!-- ==================== HEADER ==================== -->
+
+        <header class="header">
+
+            <h1>Guitar Hero Game</h1>
+
+            <p id="connection-status">
+                Connecting to ESP32...
+            </p>
+
+        </header>
+
+        <div class="game-layout">
+
+            <!-- ==================== SIDEBAR ==================== -->
+
+            <aside class="sidebar">
+
+                <section class="panel song-panel">
+
+                    <p class="section-label">Now playing</p>
+
+                    <h2>Dragostea Din Tei</h2>
+
+                    <p class="artist">O-Zone</p>
+
+                    <div class="difficulty-control">
+
+                        <label for="difficulty">
+                            Difficulty
+                        </label>
+
+                        <select id="difficulty">
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+
+                    </div>
+
+                    <div class="controls">
+
+                        <button id="start-button" disabled>
+                            Play song
+                        </button>
+
+                        <button id="stop-button" disabled>
+                            Stop
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- ==================== STATS ==================== -->
+
+                <section class="panel stats">
+
+                    <div class="stat">
+                        <span class="stat-label">Score</span>
+                        <span id="score">0</span>
+                    </div>
+
+                    <div class="stat">
+                        <span class="stat-label">Combo</span>
+                        <span id="combo">0</span>
+                    </div>
+
+                    <div class="stat">
+                        <span class="stat-label">Lives</span>
+                        <span id="lives">5</span>
+                    </div>
+
+                </section>
+
+            </aside>
+
+            <!-- ==================== GAME ==================== -->
+
+            <section class="panel game-panel">
+
+                <p id="feedback" role="status">
+                    Press Play song to begin.
+                </p>
+
+                <div class="lanes">
+
+                    <div class="lane red" id="RED">
+                        <div class="target"></div>
+                        <div class="lane-label">RED</div>
+                    </div>
+
+                    <div class="lane green" id="GREEN">
+                        <div class="target"></div>
+                        <div class="lane-label">GREEN</div>
+                    </div>
+
+                    <div class="lane yellow" id="YELLOW">
+                        <div class="target"></div>
+                        <div class="lane-label">YELLOW</div>
+                    </div>
+
+                    <div class="lane blue" id="BLUE">
+                        <div class="target"></div>
+                        <div class="lane-label">BLUE</div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- ==================== AUDIO ==================== -->
+
+        <audio id="song"
+               preload="auto"
+               src="{{ url_for('static', filename='songs/dragostea_din_tei.mp3') }}">
+        </audio>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='game.js') }}">
+    </script>
+
+</body>
+</html>
